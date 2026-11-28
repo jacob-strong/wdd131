@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en-us">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Site Plan</title>
+    <link type="text/css" rel="stylesheet" href="app-plan.css" />
+</head>
+
+<body>
+    <header>
+        <h1>Collection Tracker Project Plan</h1>
+        <h2>Jacob Strong</h2>
+        <h2>WDD 131</h2>
+        <!-- In the header above, add the name or your site, your name and class number. For example if you are in section 3 you would put WDD 131.03 -->
+    </header>
+    <main>
+
+        <hr />
+        <h2>Overview</h2>
+        <h3>Purpose</h3>
+        <p>A project I've been wanting to make for a while is to make a
+            Magic: The Gathering card collection tracker, where you enter in your cards,
+            and the website stores them in an easy to view way. Here I want to demonstrate
+            the functionality of sorting and filtering on the page, by mana color, alphabetical order,
+            and if I'm feeling cool about it, searching by name.
+        </p>
+
+        <h3>Audience</h3>
+        <p>My audience would be any Magic: The Gathering player. There are already
+            websites like this, but the two main ones both have issues that I find
+            frustrating, and so my solution is to just make my own better one.
+        </p>
+
+        <h3>Dynamic elements</h3>
+        <p>The dynamic elements here are the cards. You'll be able to filter and sort by
+            name and mana color, and any other ways I might feel like adding later. I also
+            think it'd be cool to have two ways to view cards, one where it's just the images lined up,
+            then a second list view where it displays card text and other info
+        </p>
+
+        <hr />
+        <h2>Branding</h2>
+        <h3>Website Logo</h3>
+        <!-- Replace this with some sort of logo for your site.  A logo can be as simple as the name of your site in a nice font :) -->
+        <img src="images/Mana Vault Logo.png" alt="Logo image" />
+        <hr />
+        <h2>Style Guide</h2>
+
+        <h3>Color Palette</h3>
+        <!--  The colors you choose for a website are one of the most important decisions you will make. Follow the instructions on the activity in iLearn then return and replace the color codes below with the hex color codes (the 6 digit numbers that show at the bottom of each color) for the colors you have chosen below.  You should have at least 2 colors but do not have to fill in all 4 if you do not need them.  -->
+
+        <!-- Copy and paste the URL to your finished palette below Make sure to paste it into both spots -->
+        Palette URL:
+        <a href="https://coolors.co/b9d6f2-061a40-0353a4-006daa-003559"
+            target="_blank">https://coolors.co/b9d6f2-061a40-0353a4-006daa-003559</a>
+
+        <table class="colors">
+            <tbody>
+                <tr>
+                    <th>Primary</th>
+                    <th>Secondary</th>
+                    <th>Accent 1</th>
+                    <th>Accent 2</th>
+                </tr>
+                <!-- Replace the numbers in the boxes below with your hex color codes. Then switch to the site-plan.css file and change your colors there as well. -->
+                <tr>
+                    <td class="primary">[#061A40]</td>
+                    <td class="secondary">[#B9D6F2]</td>
+                    <td class="accent1">[#0353A4]</td>
+                    <td class="accent2">[#006DAA]</td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+        <h3>Pseudocode for your project</h3>
+
+        <pre><code>
+        ARRAY
+            cards = list of card objects (name, manaCost, typeLine, text, image)
+
+        SETUP
+            listContainer = HTML/JS element that holds all cards
+            currentView = current layout
+            layoutButton = the toggle button, toggles currentView
+            searchBar = it's a search bar lowkey
+            colorFilter = button that opens a dropown checkbox menu to filter by color
+
+        FUNCTION render()
+            listContainer.class = currentView + "-view"
+            listContainer.html = empty
+
+            query = searchBar query
+            selectedColors = selected colors in colorFilter
+            matches = list of cards that pass current searchBar and colorFilter preferences
+
+            FOR EACH card IN cards
+                textMatch = card's name, typeLine, or text (lowercased) contains query
+
+                IF selectedColors is empty
+                    colorMatch = true
+                ELSE
+                    colorMatch = card.colors shares at least one color with selectedColors
+
+                IF textMatch AND colorMatch
+                    add card to matches
+
+            IF matches is empty
+                add to listContainer: a "No cards found" message
+
+            FOR EACH card IN cards
+                IF currentView is "grid"
+                    add to listContainer: just the card's image
+                ELSE (list)
+                    add to listContainer: a row containing
+                        the card's image
+                        the card's name and mana cost
+                        the card's type line
+                        the card's text
+
+        EVENTS
+            WHEN layoutButton is clicked
+                IF currentView is "grid"
+                    currentView = "list"
+                ELSE
+                    currentView = "grid"
+                render()
+
+            WHEN the user types in searchBar
+                render()
+
+            WHEN any box in colorChecks is checked or unchecked
+                render()
+
+        START
+            render()
+        </code></pre>
+
+        <h3>Wireframes</h3>
+        <p>
+            These are the wireframes for the different views of the page
+        </p>
+
+        <h3>Grid View</h3>
+        <img src="images/Mana Vault - Grid.png" alt="home page wireframe" />
+
+        <h3>List View</h3>
+        <img src="images/Mana Vault - List.png" alt="page 2 wireframe" />
+    </main>
+</body>
+
+</html>
